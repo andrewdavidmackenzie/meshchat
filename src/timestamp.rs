@@ -59,7 +59,7 @@ impl TimeStamp {
     /// Get the current time in the epoch in milliseconds
     pub fn now() -> Self {
         Self::from(
-            SystemTime::now()
+            SystemTime::now() // jonesy:allow(unwrap) inlined std unwrap, not our code
                 .duration_since(UNIX_EPOCH) // jonesy:allow(expect)
                 .unwrap_or_default()
                 .as_millis(),

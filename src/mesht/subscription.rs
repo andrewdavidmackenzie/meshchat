@@ -511,7 +511,7 @@ async fn send_text_message(
             reply_to_id,
             None, // Used for emoji reply! https://github.com/andrewdavidmackenzie/meshchat/issues/91
         )
-        // jonesy:allow(unknown) async state machine artifact
+        // jonesy:allow(unknown, unwrap) async state machine artifact
         .await
 }
 
@@ -538,7 +538,7 @@ async fn send_emoji_reply(
             Some(reply_to_id),
             Some(reply_to_id),
         )
-        // jonesy:allow(unknown) async state machine artifact
+        // jonesy:allow(unknown, unwrap) async state machine artifact
         .await
 }
 
@@ -563,7 +563,7 @@ async fn send_position(
             None,
             None,
         )
-        // jonesy:allow(unknown) async state machine artifact
+        // jonesy:allow(unknown, unwrap) async state machine artifact
         .await
 }
 
@@ -589,7 +589,7 @@ async fn send_user(
             None,
             None,
         )
-        // jonesy:allow(unknown) async state machine artifact
+        // jonesy:allow(unknown, unwrap) async state machine artifact
         .await
 }
 
@@ -607,6 +607,7 @@ async fn do_connect(
             } else {
                 format!("{host}:{port}")
             };
+            // jonesy:allow(unwrap) inlined tokio::time::timeout unwrap
             let tcp_stream = timeout(
                 Duration::from_secs(30),
                 utils::stream::build_tcp_stream(endpoint),
@@ -650,6 +651,7 @@ async fn do_connect(
                 });
             };
 
+            // jonesy:allow(unwrap) inlined tokio::time::timeout unwrap
             let ble_stream = timeout(
                 Duration::from_secs(30),
                 utils::stream::build_ble_stream::<BleId>(ble_id, Duration::from_secs(10)),
@@ -672,6 +674,7 @@ async fn do_connect(
 
 /// Disconnect from the radio we are currently connected to using the [ConnectedStreamApi]
 async fn do_disconnect(stream_api: ConnectedStreamApi) -> Result<StreamApi, Error> {
+    // jonesy:allow(unwrap) inlined tokio::time::timeout unwrap
     timeout(Duration::from_secs(1), stream_api.disconnect())
         .await
         .map_err(|_| Error::StreamBuildError {

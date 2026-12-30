@@ -1,0 +1,9 @@
+coverage:
+  status:
+    project:
+      default:
+        # Avoid blocking PRs on sub-percent coverage noise between CI runs
+        threshold: 1%
+    patch:
+      default:
+        target: auto

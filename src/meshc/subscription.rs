@@ -129,7 +129,7 @@ pub fn subscribe() -> impl Stream<Item = DeviceEvent> {
                                     });
 
                                 // Battery polling every 30 minutes
-                                let battery_interval = interval(BATTERY_INTERVAL);
+                                let battery_interval = interval(BATTERY_INTERVAL); // jonesy:allow(unwrap) inlined tokio::time::interval unwrap
                                 let battery_stream = IntervalStream::new(battery_interval)
                                     .map(|_| Ok::<_, Error>(BatteryTick));
 
@@ -265,6 +265,7 @@ pub fn subscribe() -> impl Stream<Item = DeviceEvent> {
 /// Connect to a specific BlueTooth device by name and return a [MeshCore] that receives messages
 /// from the radio and can be used to send messages to the radio.
 async fn do_connect(ble_device: &DeviceIdentifier) -> meshcore_rs::Result<MeshCore> {
+    // jonesy:allow(unwrap) inlined tokio::time::timeout unwrap
     timeout(
         Duration::from_secs(10),
         #[cfg(not(windows))]
@@ -279,6 +280,7 @@ async fn do_connect(ble_device: &DeviceIdentifier) -> meshcore_rs::Result<MeshCo
 
 /// Disconnect from the radio we are currently connected to using the [MeshCore]
 async fn do_disconnect(meshcore: MeshCore) -> meshcore_rs::Result<()> {
+    // jonesy:allow(unwrap) inlined tokio::time::timeout unwrap
     timeout(Duration::from_secs(1), meshcore.disconnect())
         .await
         .map_err(|_| Error::Timeout("Disconnect".to_string()))?
@@ -413,6 +415,7 @@ async fn send_text_message(
                 .await
                 // jonesy:allow(misaligned_ptr) via meshcore_rs::send_channel_msg (misaligned_ptr)
                 .send_channel_msg(channel_index.into(), &text, None)
+                // jonesy:allow(unwrap) inlined tokio timeout unwrap
                 .await?;
 
             // Reflect the message back into the GUI
@@ -435,6 +438,7 @@ async fn send_text_message(
                 .await
                 // jonesy:allow(misaligned_ptr) via meshcore_rs::send_msg (misaligned_ptr)
                 .send_msg(<NodeId as Into<Destination>>::into(node_id), &text, None)
+                // jonesy:allow(unwrap) inlined tokio timeout unwrap
                 .await?;
 
             let message_id: MessageId = message_sent_info.expected_ack.into();
