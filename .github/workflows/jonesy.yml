@@ -12,14 +12,18 @@ on:
 
 jobs:
   analyze:
-    # macos-latest is arm64 and frequently hits 15-minute hosted runner queue timeouts;
-    # macos-15 (Intel) matches the reliable runner used by build_and_test.yml.
-    runs-on: macos-15
+    # macOS hosted runners frequently hit 15-minute queue timeouts; ubuntu-latest is reliable.
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
       - name: Install rust
         uses: dtolnay/rust-toolchain@stable
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt install libdbus-1-dev pkg-config
 
       - name: Build project (debug mode for DWARF info)
         run: cargo build
