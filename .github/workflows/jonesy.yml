@@ -12,12 +12,18 @@ on:
 
 jobs:
   analyze:
-    runs-on: macos-latest
+    # macOS hosted runners frequently hit 15-minute queue timeouts; ubuntu-latest is reliable.
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
       - name: Install rust
         uses: dtolnay/rust-toolchain@stable
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt install libdbus-1-dev pkg-config
 
       - name: Build project (debug mode for DWARF info)
         run: cargo build

@@ -100,7 +100,7 @@ enum State {
 impl Default for State {
     fn default() -> Self {
         Self::Expanding {
-            start: Instant::now(),
+            start: Instant::now(), // jonesy:allow(unwrap) inlined std::time::Instant::now unwrap
             progress: 0.0,
         }
     }
@@ -233,7 +233,7 @@ where
     }
 
     fn state(&self) -> tree::State {
-        tree::State::new(State::default())
+        tree::State::new(State::default()) // jonesy:allow(unwrap) inlined Default::default unwrap
     }
 
     fn update(
