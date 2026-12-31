@@ -12,7 +12,9 @@ on:
 
 jobs:
   analyze:
-    runs-on: macos-latest
+    # macos-latest is arm64 and frequently hits 15-minute hosted runner queue timeouts;
+    # macos-15 (Intel) matches the reliable runner used by build_and_test.yml.
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
 
